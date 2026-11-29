@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "python3 -c \"import http.server, socketserver; h=http.server.SimpleHTTPRequestHandler; h.extensions_map.update({'.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}); socketserver.TCPServer.allow_reuse_address=True; socketserver.TCPServer(('0.0.0.0',3000),h).serve_forever()\"",
-    "build": "rm -rf dist && mkdir -p dist && cp index.html style.css app.js xlsx-engine.js dist/ && ([ -d data ] && cp -r data dist/ || true)",
-    "lint": "node -c xlsx-engine.js && node -c app.js"
+    "build": "rm -rf dist && mkdir -p dist && cp index.html dist/ && ([ -d data ] && cp -r data dist/ || true)",
+    "lint": "node -e \"const fs=require('fs'),vm=require('vm');const h=fs.readFileSync('index.html','utf8');const m=[...h.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)];if(!m.length)process.exit(1);m.forEach((x,i)=>new vm.Script(x[1],{filename:'inline_script_'+i+'.js'}));console.log('Syntax OK:',m.length,'inline script(s)');\""
   },
   "dependencies": {},
   "devDependencies": {}

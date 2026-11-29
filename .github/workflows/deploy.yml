@@ -27,7 +27,7 @@ jobs:
       - name: Prepare Static Files
         run: |
           mkdir -p _site
-          cp index.html style.css app.js xlsx-engine.js _site/
+          cp index.html _site/
           if [ -d "data" ]; then cp -r data _site/; fi
           if [ -f "issues.xlsx" ]; then cp issues.xlsx _site/; fi
 
